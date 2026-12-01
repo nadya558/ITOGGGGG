@@ -1,0 +1,172 @@
+@use "../variables" as *;
+
+// пока меню открыто, страница под ним не прокручивается
+body.menu-open {
+  overflow: hidden;
+}
+
+.slidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  width: $menu-width;
+  max-width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  padding: 18px 25px 34px;
+  overflow-y: auto;
+  background: $color-bg;
+  font-family: $font-menu;
+  color: $color-text;
+  box-shadow: 12px 0 40px rgba(60, 64, 120, 0.25);
+
+  // закрытое меню: за экраном и недоступно для Tab
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition:
+    transform 0.3s ease,
+    visibility 0s linear 0.3s;
+
+  &.is-open {
+    transform: translateX(0);
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  // прозрачная подложка: клик мимо меню закрывает его
+  &__overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: none;
+
+    &.is-open {
+      display: block;
+    }
+  }
+
+  // верхняя строка: закрыть — логотип — поиск
+  &__top {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    height: 52px;
+  }
+
+  &__logo,
+  &__logo img {
+    display: block;
+    width: 98px;
+    height: 52px;
+  }
+
+  &__search {
+    margin-left: auto;
+  }
+
+  // пункты меню
+  &__nav {
+    margin-top: 36px;
+  }
+
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    position: relative;
+    // выступаем за боковой padding, чтобы полоска лежала у края меню
+    margin: 0 -25px;
+  }
+
+  &__link {
+    display: block;
+    padding: 0 25px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 57px;
+    color: $color-text;
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $color-muted;
+    }
+
+    &--active {
+      color: $color-muted;
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 4px;
+        height: 32px;
+        border-radius: 0 16px 16px 0;
+        background-color: $color-accent;
+        transform: translateY(-50%);
+      }
+    }
+  }
+
+  // нижний блок прижат к низу
+  &__bottom {
+    margin-top: auto;
+    padding-top: 24px;
+  }
+
+  &__contacts {
+    display: flex;
+    gap: 16px;
+  }
+
+  &__mail {
+    display: block;
+    margin-top: 18px;
+    font-size: 16px;
+    line-height: 20px;
+    color: $color-text;
+    text-decoration: none;
+  }
+
+  &__phone {
+    display: block;
+    margin-top: 17px;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 28px;
+    color: $color-text;
+    text-decoration: none;
+  }
+
+  &__langs {
+    display: flex;
+    gap: 8px;
+    margin-top: 45px;
+  }
+
+  &__lang {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 20px;
+    color: $color-text;
+    cursor: pointer;
+
+    &--active {
+      color: $color-muted;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}

@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Практическая работа #5</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Exo+2:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header__inner">
+        <div class="header__brand">
+          <button
+            class="icon-button"
+            id="menu-toggle"
+            type="button"
+            aria-label="Открыть меню"
+            aria-controls="side-menu"
+            aria-expanded="false"
+          >
+            <img src="/src/assets/svg/burger.svg" alt="" width="40" height="40" />
+          </button>
+          <span class="header__divider" aria-hidden="true"></span>
+          <a class="header__logo" href="#" aria-label="CPS — главная">
+            <img src="/src/assets/svg/logo.svg" alt="CPS" width="98" height="52" />
+          </a>
+        </div>
+
+        <div class="header__actions">
+          <div class="header__contacts">
+            <a class="icon-button" href="tel:+79149999999" aria-label="Позвонить">
+              <img src="/src/assets/svg/call.svg" alt="" width="40" height="40" />
+            </a>
+            <a class="icon-button" href="#" aria-label="Написать сообщение">
+              <img src="/src/assets/svg/chat.svg" alt="" width="40" height="40" />
+            </a>
+            <a class="icon-button" href="#" aria-label="Профиль">
+              <img src="/src/assets/svg/profile.svg" alt="" width="40" height="40" />
+            </a>
+          </div>
+
+          <span class="header__divider header__divider--actions" aria-hidden="true"></span>
+
+          <div class="header__tools">
+            <a class="icon-button" href="#" aria-label="Ремонт и обслуживание">
+              <img src="/src/assets/svg/repair.svg" alt="" width="40" height="40" />
+            </a>
+            <a class="icon-button" href="#" aria-label="Проверить статус">
+              <img src="/src/assets/svg/checkstatus.svg" alt="" width="40" height="40" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="header-line" aria-hidden="true"></div>
+
+    <div class="slidebar__overlay" data-menu-close></div>
+
+    <aside class="slidebar" id="side-menu" aria-label="Главное меню">
+      <div class="slidebar__top">
+        <button class="icon-button" type="button" aria-label="Закрыть меню" data-menu-close>
+          <img src="/src/assets/svg/close.svg" alt="" width="40" height="40" />
+        </button>
+        <a class="slidebar__logo" href="#" aria-label="CPS — главная">
+          <img src="/src/assets/svg/logo.svg" alt="CPS" width="98" height="52" />
+        </a>
+        <button class="icon-button slidebar__search" type="button" aria-label="Поиск">
+          <img src="/src/assets/svg/search.svg" alt="" width="40" height="40" />
+        </button>
+      </div>
+
+      <nav class="slidebar__nav" aria-label="Разделы сайта">
+        <ul class="slidebar__list">
+          <li class="slidebar__item">
+            <a class="slidebar__link slidebar__link--active" href="#" aria-current="page">Ремонт техники</a>
+          </li>
+          <li class="slidebar__item"><a class="slidebar__link" href="#">Услуги и сервисы</a></li>
+          <li class="slidebar__item"><a class="slidebar__link" href="#">Корпоративным клиентам</a></li>
+          <li class="slidebar__item"><a class="slidebar__link" href="#">Продавцам техники</a></li>
+          <li class="slidebar__item"><a class="slidebar__link" href="#">Партнерам</a></li>
+          <li class="slidebar__item"><a class="slidebar__link" href="#">Производителям</a></li>
+          <li class="slidebar__item"><a class="slidebar__link" href="#">Наши сервисные центры</a></li>
+          <li class="slidebar__item"><a class="slidebar__link" href="#">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <div class="slidebar__bottom">
+        <div class="slidebar__contacts">
+          <a class="icon-button" href="tel:+78008908900" aria-label="Позвонить">
+            <img src="/src/assets/svg/call.svg" alt="" width="40" height="40" />
+          </a>
+          <a class="icon-button" href="#" aria-label="Написать сообщение">
+            <img src="/src/assets/svg/chat.svg" alt="" width="40" height="40" />
+          </a>
+          <a class="icon-button" href="#" aria-label="Профиль">
+            <img src="/src/assets/svg/profile.svg" alt="" width="40" height="40" />
+          </a>
+        </div>
+
+        <a class="slidebar__mail" href="mailto:mail@cps.com">mail@cps.com</a>
+        <a class="slidebar__phone" href="tel:+78008908900">8 800 890 8900</a>
+
+        <div class="slidebar__langs">
+          <button class="slidebar__lang slidebar__lang--active" type="button">RU</button>
+          <button class="slidebar__lang" type="button">EN</button>
+          <button class="slidebar__lang" type="button">CH</button>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <h1 class="hero__title">Услуги и сервисы</h1>
+
+          <div class="tabs" role="tablist">
+            <button class="tabs__btn tabs__btn--active" type="button" role="tab">
+              Ремонтируемые устройства
+            </button>
+            <button class="tabs__btn" type="button" role="tab">Дополнительные услуги</button>
+            <button class="tabs__btn" type="button" role="tab">Цены на услуги</button>
+            <button class="tabs__btn" type="button" role="tab">Адреса сервисных центров</button>
+            <button class="tabs__btn" type="button" role="tab">Специальные цены</button>
+            <button class="tabs__btn" type="button" role="tab">Отзывы клиентов</button>
+          </div>
+
+          <div class="article">
+            <div class="article__content">
+              <p class="article__text">
+                Мы являемся авторизованным сервисным центром по ремонту техники
+                Dell. Только у нас вы можете отремонтировать свой ноутбук Dell с
+                официальной гарантией производителя.
+              </p>
+              <p class="article__text article__text--extra">
+                Мы успешно работаем с 1992 года и заслужили репутацию надежного
+                партнера, что подтверждает большое количество постоянных
+                клиентов. Мы гордимся тем, что к нам обращаются по рекомендациям
+                и, в свою очередь, советуют нас родным и близким.
+              </p>
+              <button class="article__more" type="button" aria-expanded="false">
+                <svg class="article__more-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" focusable="false">
+                  <path d="M3 4.5L9 9.5L15 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M3 9.5L9 14.5L15 9.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Читать далее</span>
+              </button>
+            </div>
+
+            <img class="article__img" src="/src/assets/img/cps-sign.png" alt="Вывеска CPS" />
+          </div>
+        </div>
+      </section>
+
+      <section class="brands">
+        <h2 class="brands__title">Ремонт техники различных брендов</h2>
+
+        <div class="brands__body">
+          <div class="brands__swiper swiper">
+            <ul class="brands__list swiper-wrapper">
+            <li class="brands__item swiper-slide">
+              <a class="brands__link" href="#">
+                <img class="brands__logo" src="/src/assets/svg/brands/lenovo.svg" alt="Lenovo" height="32" />
+                <span class="brands__arrow" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li class="brands__item swiper-slide">
+              <a class="brands__link" href="#">
+                <img class="brands__logo" src="/src/assets/svg/brands/samsung.svg" alt="Samsung" height="32" />
+                <span class="brands__arrow" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li class="brands__item swiper-slide">
+              <a class="brands__link" href="#">
+                <img class="brands__logo" src="/src/assets/svg/brands/apple.svg" alt="Apple" height="32" />
+                <span class="brands__arrow" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li class="brands__item swiper-slide">
+              <a class="brands__link" href="#">
+                <img class="brands__logo" src="/src/assets/svg/brands/viewsonic.svg" alt="ViewSonic" height="32" />
+                <span class="brands__arrow" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li class="brands__item swiper-slide">
+              <a class="brands__link" href="#">
+                <img class="brands__logo" src="/src/assets/svg/brands/bosch.svg" alt="Bosch" height="32" />
+                <span class="brands__arrow" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li class="brands__item swiper-slide">
+              <a class="brands__link" href="#">
+                <img class="brands__logo" src="/src/assets/svg/brands/hp.svg" alt="HP" height="32" />
+                <span class="brands__arrow" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li class="brands__item swiper-slide">
+              <a class="brands__link" href="#">
+                <img class="brands__logo" src="/src/assets/svg/brands/acer.svg" alt="Acer" height="32" />
+                <span class="brands__arrow" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li class="brands__item swiper-slide">
+              <a class="brands__link" href="#">
+                <img class="brands__logo" src="/src/assets/svg/brands/sony.svg" alt="Sony" height="32" />
+                <span class="brands__arrow" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li class="brands__item swiper-slide">
+              <a class="brands__link" href="#">
+                <img class="brands__logo" src="/src/assets/svg/brands/lenovo.svg" alt="Lenovo" height="32" />
+                <span class="brands__arrow" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li class="brands__item swiper-slide">
+              <a class="brands__link" href="#">
+                <img class="brands__logo" src="/src/assets/svg/brands/samsung.svg" alt="Samsung" height="32" />
+                <span class="brands__arrow" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li class="brands__item swiper-slide">
+              <a class="brands__link" href="#">
+                <img class="brands__logo" src="/src/assets/svg/brands/apple.svg" alt="Apple" height="32" />
+                <span class="brands__arrow" aria-hidden="true"></span>
+              </a>
+            </li>
+            </ul>
+            <div class="swiper-pagination"></div>
+          </div>
+
+          <button class="brands__toggle" type="button" aria-expanded="false">
+            <svg class="brands__toggle-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" focusable="false">
+              <path d="M3 4.5L9 9.5L15 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M3 9.5L9 14.5L15 9.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Показать все</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>
