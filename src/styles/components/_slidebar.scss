@@ -1,6 +1,5 @@
 @use "../variables" as *;
 
-// пока меню открыто, страница под ним не прокручивается
 body.menu-open {
   overflow: hidden;
 }
@@ -23,7 +22,6 @@ body.menu-open {
   color: $color-text;
   box-shadow: 12px 0 40px rgba(60, 64, 120, 0.25);
 
-  // закрытое меню: за экраном и недоступно для Tab
   transform: translateX(-100%);
   visibility: hidden;
   transition:
@@ -36,7 +34,6 @@ body.menu-open {
     transition-delay: 0s;
   }
 
-  // прозрачная подложка: клик мимо меню закрывает его
   &__overlay {
     position: fixed;
     inset: 0;
@@ -48,7 +45,6 @@ body.menu-open {
     }
   }
 
-  // верхняя строка: закрыть — логотип — поиск
   &__top {
     display: flex;
     align-items: center;
@@ -67,7 +63,6 @@ body.menu-open {
     margin-left: auto;
   }
 
-  // пункты меню
   &__nav {
     margin-top: 36px;
   }
@@ -80,7 +75,6 @@ body.menu-open {
 
   &__item {
     position: relative;
-    // выступаем за боковой padding, чтобы полоска лежала у края меню
     margin: 0 -25px;
   }
 
@@ -115,7 +109,6 @@ body.menu-open {
     }
   }
 
-  // нижний блок прижат к низу
   &__bottom {
     margin-top: auto;
     padding-top: 24px;
