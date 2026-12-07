@@ -1,0 +1,11 @@
+import 'normalize.css'
+import 'swiper/css'
+import 'swiper/css/pagination'
+import '../styles/main.scss'
+
+import './tabs.js'
+import './article.js'
+import './menu.js'
+import './sliders.js'
+import './sections.js'
+import './modals.js'

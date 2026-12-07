@@ -1,0 +1,84 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.section {
+  background: $color-bg-light;
+
+  &__head {
+    padding: 14px 0;
+    border-top: 2px solid rgba(65, 246, 214, 0.15);
+    background: linear-gradient(90deg, $color-bg-light, $color-bg);
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: $color-title;
+  }
+
+  &__inner {
+    @include gutter;
+  }
+
+  &__body {
+    padding-top: 16px;
+    padding-bottom: 32px;
+
+    @include tablet {
+      padding-top: 24px;
+    }
+  }
+
+  &__slider {
+    margin: 0 -16px;
+    padding: 0 16px 36px;
+    --swiper-pagination-bullet-size: 8px;
+    --swiper-pagination-bullet-horizontal-gap: 5px;
+    --swiper-pagination-bullet-inactive-color: #{$color-dot};
+    --swiper-pagination-bullet-inactive-opacity: 1;
+    --swiper-pagination-color: #{$color-dot-active};
+
+    @include tablet {
+      margin: 0;
+      padding: 0;
+
+      .swiper-pagination {
+        display: none;
+      }
+    }
+  }
+
+  &__more {
+    display: none;
+    align-items: center;
+    gap: 14px;
+    margin-top: 24px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 20px;
+    color: $color-text;
+    cursor: pointer;
+
+    @include tablet {
+      display: flex;
+    }
+  }
+
+  &__more-icon {
+    display: block;
+    flex: none;
+    width: 18px;
+    height: 18px;
+    color: $color-accent;
+  }
+
+  &--open &__more-icon {
+    transform: rotate(180deg);
+  }
+}

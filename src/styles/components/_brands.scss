@@ -1,0 +1,76 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.brands {
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include tablet {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px 24px;
+    }
+
+    @include desktop {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px 32px;
+    }
+  }
+
+  &__item {
+    width: 240px;
+    height: auto;
+
+    @include tablet {
+      width: auto;
+    }
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+    padding: 0 16px;
+    border: 1px solid $color-line;
+    border-radius: 8px;
+    background: $color-bg;
+  }
+
+  &__logo {
+    display: block;
+    max-width: 130px;
+    max-height: 44px;
+    object-fit: contain;
+  }
+
+  &__arrow {
+    display: block;
+    flex: none;
+    width: 40px;
+    height: 40px;
+  }
+
+  @include tablet-only {
+    &__item:nth-child(4),
+    &__item:nth-child(n + 8) {
+      display: none;
+    }
+
+    .section--open &__item:nth-child(-n + 9) {
+      display: block;
+    }
+  }
+
+  @include desktop {
+    &__item:nth-child(n + 9) {
+      display: none;
+    }
+
+    .section--open &__item {
+      display: block;
+    }
+  }
+}

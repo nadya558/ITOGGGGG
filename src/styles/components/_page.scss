@@ -1,0 +1,27 @@
+@use "../mixins" as *;
+
+.page {
+  &--menu-open {
+    overflow: hidden;
+
+    &::after {
+      content: "";
+      position: fixed;
+      z-index: 20;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    @include wide {
+      overflow: visible;
+
+      &::after {
+        display: none;
+      }
+    }
+  }
+
+  &--modal-open {
+    overflow: hidden;
+  }
+}
